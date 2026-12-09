@@ -9,5 +9,38 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-193952-1C87-YuAbsolutelyEntangledAllPartitions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every composite dimension $d$ there is a finite set $S$ of density matrices on $\\mathbb{C}^d$ satisfying\n\n\\[\\forall U\\in \\mathrm{SU}(d)\\;\\exists \\rho\\in S\\;\\forall p\\in\\mathcal P_d,\\qquad U\\rho U^\\dagger \\notin \\operatorname{Sep}(p).\\]\n\nFor each $U$, the same member $\\rho$ must serve every partition.",
+          "title": "Yu et al.’s question on a common entangled state for all tensor partitions",
+          "value": "A positive answer gives a single entanglement witness state across all fixed tensor partitions in each global frame."
+        },
+        "zh": {
+          "statement": "证明或否证如下命题。对每个合数维数 $d$，都存在 $\\mathbb{C}^d$ 上的有限密度矩阵集 $S$，满足\n\n\\[\\forall U\\in \\mathrm{SU}(d)\\;\\exists \\rho\\in S\\;\\forall p\\in\\mathcal P_d,\\qquad U\\rho U^\\dagger \\notin \\operatorname{Sep}(p).\\]\n\n对每个 $U$，同一个态 $\\rho$ 必须适用于所有划分。",
+          "title": "Yu 等人关于所有张量划分共享同一纠缠态的问题",
+          "value": "肯定的答案为每个全局参考系提供一个态，使它在所有固定张量划分下都保持纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Baichu Yu",
+          "Pooja Jayachandran",
+          "Adam Burchardt",
+          "Yu Cai",
+          "Nicolas Brunner",
+          "Valerio Scarani"
+        ],
+        "locator": "§III.B, p. 7, paragraph immediately after Corollary 2 (v3 main.tex, line 509).",
+        "path": "README.md",
+        "prior_credit": "Yu, Jayachandran, Burchardt, Cai, Brunner and Scarani prove the per-partition existence result in Corollary 2 and ask for a state that works simultaneously across all partitions for each frame. The fixed TrureTuring declaration AbsolutelyEntangledAllPartitions.result proves the simultaneous assertion for ordered factorizations in fixed mixed-radix coordinates.",
+        "revision": "db153e7f85268efe97764a85b81fa00a1b399b73",
+        "sha256": "e0bb8c9df743ff4f10e636219604c1b8f34dea150463229c9afe873843b66501"
+      },
+      "state": "preparing",
+      "target_digest": "6606636ed9317b74a6c62ccec8e6c5a5ae9bbe33841fcbfa59de0ec70b09a209"
+    }
+  }
 }
