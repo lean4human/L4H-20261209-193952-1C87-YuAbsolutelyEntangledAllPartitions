@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A composite dimension has $d=ab$ for integers $a,b\\ge 2$.",
+      "id": "composite-dimension",
+      "lean_fragment": "∀ d a b : ℕ, 2 ≤ a → 2 ≤ b → d = a * b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a finite set $S$ of density matrices on $\\mathbb{C}^d$",
+      "id": "finite-density-set",
+      "lean_fragment": "∃ s : Finset (Matrix (Fin d) (Fin d) ℂ),\n      (∀ ρ ∈ s, ρ.PosSemidef ∧ ρ.trace = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal P_d$ be the set of ordered factorizations $p=(d_1,\\ldots,d_k)$ with $k\\ge 2$, each $d_i\\ge 2$, and $\\prod_{i=1}^k d_i=d$.",
+      "id": "partition-domain",
+      "lean_fragment": "def YuAESPartition (d : ℕ) :=\n  {p : (Σ k : ℕ, Fin k → ℕ) //\n    2 ≤ p.1 ∧ (∀ i, 2 ≤ p.2 i) ∧ ∏ i, p.2 i = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $p$, fix the mixed-radix identification of the tensor-product basis of $\\bigotimes_{i=1}^k\\mathbb{C}^{d_i}$ with the standard basis of $\\mathbb{C}^d$.",
+      "id": "tensor-coordinates",
+      "lean_fragment": "def yuAESPartitionEquiv {d : ℕ} (p : YuAESPartition d) :\n    ((i : Fin p.val.1) → Fin (p.val.2 i)) ≃ Fin d :=\n  finPiFinEquiv.trans (finCongr (p.property.2.2))\n\n/-- The tensor product of local matrices in the fixed coordinates. -/\nnoncomputable def yuAESProductState {d : ℕ} (p : YuAESPartition d)\n    (τ : (i : Fin p.val.1) → Matrix (Fin (p.val.2 i)) (Fin (p.val.2 i)) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  fun x y => ∏ i, τ i ((yuAESPartitionEquiv p).symm x i) ((yuAESPartitionEquiv p).symm y i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In these coordinates, $\\operatorname{Sep}(p)$ is the real convex hull of all products $\\tau_1\\otimes\\cdots\\otimes\\tau_k$ of local density matrices.",
+      "id": "full-separability",
+      "lean_fragment": "def yuAESSeparable {d : ℕ} (p : YuAESPartition d) (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ ∈ convexHull ℝ {σ | ∃ τ, (∀ i, (τ i).PosSemidef ∧ (τ i).trace = 1) ∧\n    σ = yuAESProductState p τ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\\forall U\\in \\mathrm{SU}(d)\\;\\exists \\rho\\in S\\;\\forall p\\in\\mathcal P_d,\\qquad U\\rho U^\\dagger \\notin \\operatorname{Sep}(p).\\]",
+      "id": "common-state-in-every-frame",
+      "lean_fragment": "∀ u ∈ Matrix.specialUnitaryGroup (Fin d) ℂ,\n        ∃ ρ ∈ s, ∀ p : YuAESPartition d, ¬ yuAESSeparable p (u * ρ * star u)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db153e7f85268efe97764a85b81fa00a1b399b73",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies composite dimensions, ordered tensor factorizations in fixed mixed-radix coordinates, and the real convex-hull criterion for full separability. It puts the choice of one density matrix before the partition quantifier.",
+      "credit": "Baichu Yu, Pooja Jayachandran, Adam Burchardt, Yu Cai, Nicolas Brunner and Valerio Scarani pose the question after Corollary 2 of arXiv:2106.16216v3. TrureTuring provides the subsequent formal proof at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Yu et al. ask whether one finite family guarantees a member that is entangled for all tensor partitions in each global frame.",
+      "statement": "Prove or disprove that for every composite dimension $d$ there is a finite set $S$ of density matrices on $\\mathbb{C}^d$ satisfying\n\n\\[\\forall U\\in \\mathrm{SU}(d)\\;\\exists \\rho\\in S\\;\\forall p\\in\\mathcal P_d,\\qquad U\\rho U^\\dagger \\notin \\operatorname{Sep}(p).\\]\n\nFor each $U$, the same member $\\rho$ must serve every partition.",
+      "title": "Yu et al.’s question on a common entangled state for all tensor partitions"
+    },
+    "zh": {
+      "contribution": "冻结命题以固定混合进位坐标编码合数维数的所有有序张量分解，以实凸包定义完全可分性，并在对划分全称量化之前选取密度矩阵。",
+      "credit": "Baichu Yu、Pooja Jayachandran、Adam Burchardt、Yu Cai、Nicolas Brunner 和 Valerio Scarani 在 arXiv:2106.16216v3 的推论 2 后提出该问题。TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 给出了形式化证明。",
+      "motivation": "Yu 等人问，是否存在一个有限态集，使每个全局参考系中都有同一个成员对所有张量划分均保持纠缠。",
+      "statement": "证明或否证如下命题。对每个合数维数 $d$，都存在 $\\mathbb{C}^d$ 上的有限密度矩阵集 $S$，满足\n\n\\[\\forall U\\in \\mathrm{SU}(d)\\;\\exists \\rho\\in S\\;\\forall p\\in\\mathcal P_d,\\qquad U\\rho U^\\dagger \\notin \\operatorname{Sep}(p).\\]\n\n对每个 $U$，同一个态 $\\rho$ 必须适用于所有划分。",
+      "title": "Yu 等人关于所有张量划分共享同一纠缠态的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-193952-1C87-YuAbsolutelyEntangledAllPartitions",
+  "review_scope": {
+    "boundary_cases": "The least permitted dimension is four. The partition domain begins with two factors and permits all larger qualifying factorizations.",
+    "correspondence": {
+      "conclusion": "In each frame there is a single member of the finite family whose conjugate falls outside the full separability set of every encoded partition.",
+      "correspondence": "The natural-number guards, Finset membership, group membership and partition subtype implement the source domains. The final existential member precedes the partition universal and the matrix product uses conjugate transpose.",
+      "definitions": "Definition 3 gives a finite family of quantum states, special unitary conjugation and dimension-factorization partitions. The frozen manuscript specifies ordered factors, mixed-radix tensor coordinates and the real convex hull of local density products.",
+      "hypotheses": "The ambient dimension is composite, the set consists of density matrices, each partition has at least two factors of dimension at least two with the required product, and every frame belongs to SU(d).",
+      "reviewer": "site-review-csfCMH0k9iFBFadmO3WD6zAYybJyGrQM1Y9OUV9a7ig",
+      "scope": "This is the existential question after Corollary 2 in the fixed tensor-coordinate interpretation recorded in TrureTuring issue 22238. The result also covers the representatives of factor permutations used in the paper.",
+      "source_statement": "The paragraph after Corollary 2 on page 7 of arXiv:2106.16216v3 asks for an AES with one state entangled according to all partitions for every global frame."
+    },
+    "dependencies": "The frozen target imports Mathlib for matrix operations, positivity, trace, the special unitary group, finite product indexing and convex hulls. Its four partition and separability definitions are provided in the target file.",
+    "domains": "Ambient and local states are finite square complex matrices. Factor dimensions are natural numbers, frames are special unitary matrices, and convex coefficients are real.",
+    "nonvacuity": "For each admissible d, a and b produce a two-factor partition and the identity is a special unitary frame. The quantified witness at that frame forces the finite set to be inhabited.",
+    "preparer": "site-publication-db153e7f85268efe97764a85b81fa00a1b399b73",
+    "reviewer": "site-review-csfCMH0k9iFBFadmO3WD6zAYybJyGrQM1Y9OUV9a7ig",
+    "source_sha256": "e0bb8c9df743ff4f10e636219604c1b8f34dea150463229c9afe873843b66501",
+    "target_digest": "6606636ed9317b74a6c62ccec8e6c5a5ae9bbe33841fcbfa59de0ec70b09a209"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Baichu Yu",
+      "Pooja Jayachandran",
+      "Adam Burchardt",
+      "Yu Cai",
+      "Nicolas Brunner",
+      "Valerio Scarani"
+    ],
+    "locator": "§III.B, p. 7, paragraph immediately after Corollary 2 (v3 main.tex, line 509).",
+    "path": "README.md",
+    "prior_credit": "Yu, Jayachandran, Burchardt, Cai, Brunner and Scarani prove the per-partition existence result in Corollary 2 and ask for a state that works simultaneously across all partitions for each frame. The fixed TrureTuring declaration AbsolutelyEntangledAllPartitions.result proves the simultaneous assertion for ordered factorizations in fixed mixed-radix coordinates.",
+    "revision": "db153e7f85268efe97764a85b81fa00a1b399b73",
+    "sha256": "e0bb8c9df743ff4f10e636219604c1b8f34dea150463229c9afe873843b66501"
+  },
+  "source_digest": "e0bb8c9df743ff4f10e636219604c1b8f34dea150463229c9afe873843b66501",
+  "sources": {
+    "README.md": {
+      "sha256": "e0bb8c9df743ff4f10e636219604c1b8f34dea150463229c9afe873843b66501"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix BigOperators\nopen scoped ComplexOrder\n\n/-- An ordered factorization into at least two dimensions, each at least two. -/\ndef YuAESPartition (d : ℕ) :=\n  {p : (Σ k : ℕ, Fin k → ℕ) //\n    2 ≤ p.1 ∧ (∀ i, 2 ≤ p.2 i) ∧ ∏ i, p.2 i = d}\n\n/-- The mixed-radix identification of the tensor-product basis with the standard basis. -/\ndef yuAESPartitionEquiv {d : ℕ} (p : YuAESPartition d) :\n    ((i : Fin p.val.1) → Fin (p.val.2 i)) ≃ Fin d :=\n  finPiFinEquiv.trans (finCongr (p.property.2.2))\n\n/-- The tensor product of local matrices in the fixed coordinates. -/\nnoncomputable def yuAESProductState {d : ℕ} (p : YuAESPartition d)\n    (τ : (i : Fin p.val.1) → Matrix (Fin (p.val.2 i)) (Fin (p.val.2 i)) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  fun x y => ∏ i, τ i ((yuAESPartitionEquiv p).symm x i) ((yuAESPartitionEquiv p).symm y i)\n\n/-- Fully separable states form the real convex hull of products of local density matrices. -/\ndef yuAESSeparable {d : ℕ} (p : YuAESPartition d) (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ ∈ convexHull ℝ {σ | ∃ τ, (∀ i, (τ i).PosSemidef ∧ (τ i).trace = 1) ∧\n    σ = yuAESProductState p τ}\n\n/-- Yu et al., arXiv:2106.16216v3, the question after Corollary 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d a b : ℕ, 2 ≤ a → 2 ≤ b → d = a * b →\n    ∃ s : Finset (Matrix (Fin d) (Fin d) ℂ),\n      (∀ ρ ∈ s, ρ.PosSemidef ∧ ρ.trace = 1) ∧\n      ∀ u ∈ Matrix.specialUnitaryGroup (Fin d) ℂ,\n        ∃ ρ ∈ s, ∀ p : YuAESPartition d, ¬ yuAESSeparable p (u * ρ * star u)\n",
+    "state": "preparing",
+    "target_digest": "6606636ed9317b74a6c62ccec8e6c5a5ae9bbe33841fcbfa59de0ec70b09a209"
+  },
+  "target_id": "proposition"
+}
