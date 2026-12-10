@@ -24,6 +24,30 @@
           "value": "肯定的答案为每个全局参考系提供一个态，使它在所有固定张量划分下都保持纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "The least permitted dimension is four. The partition domain begins with two factors and permits all larger qualifying factorizations.",
+        "correspondence": {
+          "conclusion": "In each frame there is a single member of the finite family whose conjugate falls outside the full separability set of every encoded partition.",
+          "correspondence": "The natural-number guards, Finset membership, group membership and partition subtype implement the source domains. The final existential member precedes the partition universal and the matrix product uses conjugate transpose.",
+          "definitions": "Definition 3 gives a finite family of quantum states, special unitary conjugation and dimension-factorization partitions. The frozen manuscript specifies ordered factors, mixed-radix tensor coordinates and the real convex hull of local density products.",
+          "hypotheses": "The ambient dimension is composite, the set consists of density matrices, each partition has at least two factors of dimension at least two with the required product, and every frame belongs to SU(d).",
+          "reviewer": "site-review-csfCMH0k9iFBFadmO3WD6zAYybJyGrQM1Y9OUV9a7ig",
+          "scope": "This is the existential question after Corollary 2 in the fixed tensor-coordinate interpretation recorded in TrureTuring issue 22238. The result also covers the representatives of factor permutations used in the paper.",
+          "source_statement": "The paragraph after Corollary 2 on page 7 of arXiv:2106.16216v3 asks for an AES with one state entangled according to all partitions for every global frame."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrix operations, positivity, trace, the special unitary group, finite product indexing and convex hulls. Its four partition and separability definitions are provided in the target file.",
+        "domains": "Ambient and local states are finite square complex matrices. Factor dimensions are natural numbers, frames are special unitary matrices, and convex coefficients are real.",
+        "evidence": {
+          "audit_sha256": "84afb753bd3ca26aaf7e584d419f7866e631b162d7dab731f1558105edcff1a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad26641c421c8e457f6796f25311b20ed33b89c97212ab07dac135d51e3bff83"
+        },
+        "nonvacuity": "For each admissible d, a and b produce a two-factor partition and the identity is a special unitary frame. The quantified witness at that frame forces the finite set to be inhabited.",
+        "preparer": "site-publication-db153e7f85268efe97764a85b81fa00a1b399b73",
+        "reviewer": "site-review-csfCMH0k9iFBFadmO3WD6zAYybJyGrQM1Y9OUV9a7ig",
+        "source_sha256": "e0bb8c9df743ff4f10e636219604c1b8f34dea150463229c9afe873843b66501",
+        "target_digest": "6606636ed9317b74a6c62ccec8e6c5a5ae9bbe33841fcbfa59de0ec70b09a209"
+      },
       "source": {
         "authors": [
           "Baichu Yu",
@@ -39,7 +63,7 @@
         "revision": "db153e7f85268efe97764a85b81fa00a1b399b73",
         "sha256": "e0bb8c9df743ff4f10e636219604c1b8f34dea150463229c9afe873843b66501"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6606636ed9317b74a6c62ccec8e6c5a5ae9bbe33841fcbfa59de0ec70b09a209"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admissible dimension is four. Dimensions zero, one and prime dimensions have no qualifying factor pair.",
+      "clause": "composite-dimension",
+      "conclusion": "Every admissible dimension has a finite family satisfying the density and simultaneous nonseparability obligations.",
+      "definitions": "The equality d = a * b with both factors at least two is the composite-dimension condition.",
+      "dependencies": "The domain is specified by ordinary multiplication and order on natural numbers. The source dimension comes from Definition 3.",
+      "hypotheses": "Both lower bounds and the product equality must hold before the conclusion is required.",
+      "nonvacuity": "The instance d = 4 with a = b = 2 meets all three assumptions and has the two-qubit partition.",
+      "quantifiers": "The universal binders range over d and its two natural-number factors a and b. Each composite d has such a representation.",
+      "scope_and_credit": "Definition 3 of Yu et al. uses non-prime dimension and tensor factorizations. The frozen natural-number guard specifies the composite dimensions in that setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no fixed cardinality in the question. The trace-one condition also excludes the zero matrix as a member.",
+      "clause": "finite-density-set",
+      "conclusion": "The Finset is selected before the frame and supplies the matrices from which all frame witnesses are drawn.",
+      "definitions": "A complex matrix indexed on both axes by Fin d represents an operator on the standard basis of the ambient complex Hilbert space.",
+      "dependencies": "Finset represents a finite set of matrices. Matrix.PosSemidef and Matrix.trace check the two density conditions.",
+      "hypotheses": "The composite factorization guard is in force. Every stored matrix is positive semidefinite with trace equal to one.",
+      "nonvacuity": "The identity matrix is a special unitary frame, so the concluding witness condition forces the finite set to have a member.",
+      "quantifiers": "For each admissible dimension, there exists a single finite set. Every member of that set must be a density matrix.",
+      "scope_and_credit": "Definition 3 presents a finite set of quantum states as density matrices. The later fixed TrureTuring construction uses pure states within that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes bipartitions and multipartitions and excludes one-factor decompositions and one-dimensional factors.",
+      "clause": "partition-domain",
+      "conclusion": "Each admitted tuple is a partition against which the same chosen density matrix must be nonseparable after frame conjugation.",
+      "definitions": "The subtype stores a natural factor count together with a function from Fin k to the natural dimensions of the factors.",
+      "dependencies": "The product in the subtype ranges over the finite index type Fin k and uses the same ambient d as the matrix space.",
+      "hypotheses": "There are at least two factors, each of dimension at least two, and the product of the dimensions equals d.",
+      "nonvacuity": "The assumed factor pair a, b defines an admissible ordered two-factor tuple for every composite d in the statement.",
+      "quantifiers": "The final universal partition binder ranges over each factor count and each ordered tuple satisfying all of the subtype constraints.",
+      "scope_and_credit": "Definition 3 and Figure 1 describe tensor factorizations by dimensions. The frozen target uses the archived ordered encoding and includes every representative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same mixed-radix formula applies to two factors and to any permitted larger factor count.",
+      "clause": "tensor-coordinates",
+      "conclusion": "In the ambient basis, every row and column index determines a tuple of local indices. The entry of a tensor product is the product of the corresponding local matrix entries.",
+      "definitions": "finPiFinEquiv flattens the product of local index sets. finCongr transports the flattened index to Fin d using the factor product equality.",
+      "dependencies": "The finite product equivalence and the dimension equality determine the index transport. The resulting equivalence supplies both arguments of every local entry.",
+      "hypotheses": "The ordered factor dimensions satisfy the partition subtype before the coordinate identification and local tensor product are formed.",
+      "nonvacuity": "The two factors from the composite dimension hypothesis already give local tuples and a bijection onto Fin d.",
+      "quantifiers": "The coordinate identification is fixed as a function of each partition p, independently of the global frame and the witness state.",
+      "scope_and_credit": "The paper specifies tensor factors. The issue and fixed TrureTuring declaration record the mixed-radix coordinate choice used by the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A product of local density matrices is a generator and is separable. Convex mixing of the generators is included in the predicate.",
+      "clause": "full-separability",
+      "conclusion": "The goal for each partition is nonmembership of the transformed state in this real convex hull.",
+      "definitions": "The separable states are members of the real convex hull of the ambient images of products of local density matrices.",
+      "dependencies": "The hull is taken over real scalars on the ambient matrix space using yuAESProductState in the fixed basis.",
+      "hypotheses": "For each factor, the local matrix is complex, positive semidefinite and trace one in its specified dimension.",
+      "nonvacuity": "One may take a normalized coordinate projector in each local dimension to obtain a product generator for every admitted partition.",
+      "quantifiers": "Each product generator comes from one family of local matrices, with the density conditions required at every factor.",
+      "scope_and_credit": "The criterion expresses full separability for each encoded tensor decomposition. The paper discusses genuine multipartite entanglement as motivation for its question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity frame is included. Nonseparability for one partition alone would leave other instances of the universal binder unproved.",
+      "clause": "common-state-in-every-frame",
+      "conclusion": "The conjugated witness lies outside the fully separable convex hull for all partitions, with the partition binder inside the witness scope.",
+      "definitions": "The frame is a complex matrix in the special unitary group. Matrix star is conjugate transpose and the transformed density matrix is u times rho times star u.",
+      "dependencies": "The clause uses the fixed partition domain, product matrix construction and real convex-hull separability predicate.",
+      "hypotheses": "The witness is drawn from the finite density set for the current dimension. Group membership restricts the global frame to SU(d).",
+      "nonvacuity": "The identity provides a frame and every admitted dimension admits at least the bipartition from a and b.",
+      "quantifiers": "For each special unitary u there exists a member rho of the finite set, and that same rho must work for every admissible partition p.",
+      "scope_and_credit": "Yu et al. ask for the shared witness after Corollary 2. That corollary establishes the earlier per-partition witness guarantee. The fixed TrureTuring result proves the shared-witness formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad26641c421c8e457f6796f25311b20ed33b89c97212ab07dac135d51e3bff83",
+  "repository": "lean4human/L4H-20261209-193952-1C87-YuAbsolutelyEntangledAllPartitions",
+  "reviewer_operation": "site-review-csfCMH0k9iFBFadmO3WD6zAYybJyGrQM1Y9OUV9a7ig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 3(i) gives the finite density-state setting, the tensor factor domains and conjugation by special unitary matrices. Definition 3(ii) and Corollary 2 supply the per-partition context. The paragraph immediately after Corollary 2 asks for a shared member for each frame across all partitions. The frozen manuscript specifies the ordered fixed-coordinate convention. The six clauses cover the composite domain, finite density family, partition domain, tensor coordinates, full separability and the complete shared-witness order of the frozen proposition.",
+  "source_digest": "e0bb8c9df743ff4f10e636219604c1b8f34dea150463229c9afe873843b66501",
+  "target_id": "proposition"
+}
